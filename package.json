@@ -1,0 +1,36 @@
+{
+  "name": "bundle-guard",
+  "version": "1.0.0",
+  "description": "Bundle size guard for CI — fail builds when JS chunks grow too large",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "bundle-guard": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "bundle",
+    "size",
+    "ci",
+    "performance",
+    "webpack",
+    "vite",
+    "rollup",
+    "gzip"
+  ],
+  "author": "mariotavarez",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

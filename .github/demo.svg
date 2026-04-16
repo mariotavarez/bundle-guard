@@ -1,0 +1,165 @@
+<svg viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bundle-guard CLI demo">
+  <title>bundle-guard CLI demo</title>
+  <defs>
+    <style>
+      .terminal-bg { fill: #1a1b26; }
+      .titlebar { fill: #16161e; }
+      .dot-red { fill: #f7768e; }
+      .dot-yellow { fill: #e0af68; }
+      .dot-green { fill: #9ece6a; }
+      .text-base { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Menlo', monospace; font-size: 13px; }
+      .text-prompt { fill: #7dcfff; }
+      .text-cmd { fill: #c0caf5; }
+      .text-dim { fill: #565f89; }
+      .text-white { fill: #c0caf5; }
+      .text-green { fill: #9ece6a; }
+      .text-red { fill: #f7768e; }
+      .text-yellow { fill: #e0af68; }
+      .text-cyan { fill: #7dcfff; }
+      .text-header { fill: #bb9af7; }
+    </style>
+  </defs>
+
+  <!-- Terminal window background -->
+  <rect width="800" height="440" rx="12" ry="12" class="terminal-bg"/>
+
+  <!-- Title bar -->
+  <rect width="800" height="36" rx="12" ry="12" class="titlebar"/>
+  <rect y="18" width="800" height="18" class="titlebar"/>
+
+  <!-- Window dots -->
+  <circle cx="20" cy="18" r="6" class="dot-red"/>
+  <circle cx="40" cy="18" r="6" class="dot-yellow"/>
+  <circle cx="60" cy="18" r="6" class="dot-green"/>
+
+  <!-- Title -->
+  <text x="400" y="23" text-anchor="middle" class="text-base text-dim" font-size="12">bundle-guard — zsh</text>
+
+  <!-- ========================== FRAME 1: Command line (0s - 1.5s) ========================== -->
+  <g>
+    <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1" keyTimes="0;0.13;0.15;0.2;0.25;0.3;0.35;0.4;0.45;0.5;0.55;0.6;0.65;0.7;0.75;0.8;0.85;0.9;0.95;0.97;1" dur="10s" repeatCount="indefinite"/>
+    <!-- Prompt line -->
+    <text x="24" y="72" class="text-base text-prompt">❯</text>
+    <text x="40" y="72" class="text-base text-cmd">npx bundle-guard --dir=dist</text>
+    <!-- Cursor blink -->
+    <rect x="264" y="58" width="8" height="16" fill="#c0caf5">
+      <animate attributeName="opacity" values="1;1;0;0;1;1;0;0" keyTimes="0;0.06;0.08;0.1;0.12;0.14;0.16;1" dur="10s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- ========================== FRAME 2: Scanning (1.5s - 3s) ========================== -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.13;0.15;0.27;0.29;0.35;0.4;0.45;0.5;0.55;0.6;0.65;0.7;0.75;0.8;0.85;0.9;0.95;0.97;0.99;1" dur="10s" repeatCount="indefinite"/>
+    <text x="24" y="72" class="text-base text-prompt">❯</text>
+    <text x="40" y="72" class="text-base text-cmd">npx bundle-guard --dir=dist</text>
+    <text x="24" y="98" class="text-base text-dim">Scanning dist/ ...</text>
+    <!-- Spinner dot 1 -->
+    <circle cx="176" cy="93" r="3" fill="#7dcfff">
+      <animate attributeName="opacity" values="1;0.3;0.3;1;0.3;0.3;1;0.3;0.3;1" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Spinner dot 2 -->
+    <circle cx="188" cy="93" r="3" fill="#7dcfff">
+      <animate attributeName="opacity" values="0.3;1;0.3;0.3;1;0.3;0.3;1;0.3;0.3" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Spinner dot 3 -->
+    <circle cx="200" cy="93" r="3" fill="#7dcfff">
+      <animate attributeName="opacity" values="0.3;0.3;1;0.3;0.3;1;0.3;0.3;1;0.3" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- ========================== FRAME 3: Table header (3s - 4s) ========================== -->
+  <g>
+    <animate attributeName="opacity" values="0;0;0;0;1;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.27;0.28;0.29;0.30;0.39;0.40;0.45;0.5;0.55;0.6;0.65;0.7;0.75;0.8;0.85;0.9;0.95;0.97;0.99;1" dur="10s" repeatCount="indefinite"/>
+    <text x="24" y="72" class="text-base text-prompt">❯</text>
+    <text x="40" y="72" class="text-base text-cmd">npx bundle-guard --dir=dist</text>
+    <text x="24" y="98" class="text-base text-dim">Scanning dist/ ... done (4 files)</text>
+    <!-- Table header -->
+    <text x="24" y="130" class="text-base text-header" font-weight="bold">| File              | Size    | Baseline  | Change  | Status        |</text>
+    <text x="24" y="150" class="text-base text-dim">| ----------------- | ------- | --------- | ------- | ------------- |</text>
+  </g>
+
+  <!-- ========================== FRAME 4: Row 1 appears (4s - 5s) ========================== -->
+  <g>
+    <animate attributeName="opacity" values="0;0;0;0;0;0;1;1;0;0;0;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.38;0.39;0.40;0.41;0.42;0.43;0.52;0.53;0.55;0.6;0.65;0.7;0.75;0.8;0.85;0.9;0.95;0.97;0.99;1" dur="10s" repeatCount="indefinite"/>
+    <text x="24" y="72" class="text-base text-prompt">❯</text>
+    <text x="40" y="72" class="text-base text-cmd">npx bundle-guard --dir=dist</text>
+    <text x="24" y="98" class="text-base text-dim">Scanning dist/ ... done (4 files)</text>
+    <text x="24" y="130" class="text-base text-header" font-weight="bold">| File              | Size    | Baseline  | Change  | Status        |</text>
+    <text x="24" y="150" class="text-base text-dim">| ----------------- | ------- | --------- | ------- | ------------- |</text>
+    <!-- Row 1 -->
+    <text x="24" y="170" class="text-base">
+      <tspan class="text-white">| main.js           | 142 KB  | 138 KB    | </tspan><tspan class="text-yellow">+2.9%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+  </g>
+
+  <!-- ========================== FRAME 5: Row 2 appears (5s - 6s) ========================== -->
+  <g>
+    <animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;1;0;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.50;0.51;0.52;0.53;0.54;0.55;0.56;0.57;0.65;0.66;0.7;0.75;0.8;0.85;0.9;0.95;0.97;0.99;0.999;1" dur="10s" repeatCount="indefinite"/>
+    <text x="24" y="72" class="text-base text-prompt">❯</text>
+    <text x="40" y="72" class="text-base text-cmd">npx bundle-guard --dir=dist</text>
+    <text x="24" y="98" class="text-base text-dim">Scanning dist/ ... done (4 files)</text>
+    <text x="24" y="130" class="text-base text-header" font-weight="bold">| File              | Size    | Baseline  | Change  | Status        |</text>
+    <text x="24" y="150" class="text-base text-dim">| ----------------- | ------- | --------- | ------- | ------------- |</text>
+    <text x="24" y="170" class="text-base">
+      <tspan class="text-white">| main.js           | 142 KB  | 138 KB    | </tspan><tspan class="text-yellow">+2.9%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+    <!-- Row 2 -->
+    <text x="24" y="190" class="text-base">
+      <tspan class="text-white">| vendor.js         | 312 KB  | 298 KB    | </tspan><tspan class="text-yellow">+4.7%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+  </g>
+
+  <!-- ========================== FRAME 6: Row 3 appears (6s - 7s) ========================== -->
+  <g>
+    <animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;1;1;0;0;0;0;0;0;0;0;0" keyTimes="0;0.62;0.63;0.64;0.65;0.66;0.67;0.68;0.69;0.70;0.71;0.79;0.80;0.85;0.9;0.95;0.97;0.99;0.999;0.9999;1" dur="10s" repeatCount="indefinite"/>
+    <text x="24" y="72" class="text-base text-prompt">❯</text>
+    <text x="40" y="72" class="text-base text-cmd">npx bundle-guard --dir=dist</text>
+    <text x="24" y="98" class="text-base text-dim">Scanning dist/ ... done (4 files)</text>
+    <text x="24" y="130" class="text-base text-header" font-weight="bold">| File              | Size    | Baseline  | Change  | Status        |</text>
+    <text x="24" y="150" class="text-base text-dim">| ----------------- | ------- | --------- | ------- | ------------- |</text>
+    <text x="24" y="170" class="text-base">
+      <tspan class="text-white">| main.js           | 142 KB  | 138 KB    | </tspan><tspan class="text-yellow">+2.9%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+    <text x="24" y="190" class="text-base">
+      <tspan class="text-white">| vendor.js         | 312 KB  | 298 KB    | </tspan><tspan class="text-yellow">+4.7%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+    <!-- Row 3 -->
+    <text x="24" y="210" class="text-base">
+      <tspan class="text-white">| chunk-react.js    | 89 KB   | 81 KB     | </tspan><tspan class="text-yellow">+9.9%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+  </g>
+
+  <!-- ========================== FRAME 7: Row 4 + fail message (7s - 9.5s) ========================== -->
+  <g>
+    <animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;0;0;0" keyTimes="0;0.76;0.77;0.78;0.79;0.80;0.81;0.82;0.83;0.84;0.85;0.86;0.87;0.88;0.89;0.92;0.94;0.96;0.97;0.99;1" dur="10s" repeatCount="indefinite"/>
+    <text x="24" y="72" class="text-base text-prompt">❯</text>
+    <text x="40" y="72" class="text-base text-cmd">npx bundle-guard --dir=dist</text>
+    <text x="24" y="98" class="text-base text-dim">Scanning dist/ ... done (4 files)</text>
+    <text x="24" y="130" class="text-base text-header" font-weight="bold">| File              | Size    | Baseline  | Change  | Status        |</text>
+    <text x="24" y="150" class="text-base text-dim">| ----------------- | ------- | --------- | ------- | ------------- |</text>
+    <text x="24" y="170" class="text-base">
+      <tspan class="text-white">| main.js           | 142 KB  | 138 KB    | </tspan><tspan class="text-yellow">+2.9%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+    <text x="24" y="190" class="text-base">
+      <tspan class="text-white">| vendor.js         | 312 KB  | 298 KB    | </tspan><tspan class="text-yellow">+4.7%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+    <text x="24" y="210" class="text-base">
+      <tspan class="text-white">| chunk-react.js    | 89 KB   | 81 KB     | </tspan><tspan class="text-yellow">+9.9%  </tspan><tspan class="text-white"> | </tspan><tspan class="text-green">✅             </tspan><tspan class="text-white"> |</tspan>
+    </text>
+    <!-- Row 4 — fail row highlighted -->
+    <rect x="20" y="218" width="756" height="20" fill="#f7768e" opacity="0.12" rx="2"/>
+    <text x="24" y="232" class="text-base">
+      <tspan class="text-white">| chunk-utils.js    | 67 KB   | 52 KB     | </tspan><tspan class="text-red">+28.8% </tspan><tspan class="text-white"> | </tspan><tspan class="text-red">❌ OVER LIMIT  </tspan><tspan class="text-white"> |</tspan>
+    </text>
+    <!-- Blank separator -->
+    <!-- Fail summary -->
+    <text x="24" y="264" class="text-base text-red" font-weight="bold">❌  1 chunk exceeded threshold. See above.</text>
+    <!-- Exit code -->
+    <text x="24" y="290" class="text-base text-dim">Process exited with code 1</text>
+    <!-- Next prompt -->
+    <text x="24" y="316" class="text-base text-prompt">❯</text>
+    <rect x="40" y="302" width="8" height="16" fill="#c0caf5">
+      <animate attributeName="opacity" values="1;0;0;1;1;0;0;1" keyTimes="0;0.1;0.5;0.6;0.7;0.8;0.9;1" dur="1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
